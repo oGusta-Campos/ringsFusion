@@ -19,6 +19,7 @@
 - **A fused sprite for every pair:** the left half comes from the first ring and the right half from the second. All 351 pairs are covered, and animated rings stay animated.
 - **Clear tooltip** showing that it's two rings fused into one, which ring is on each half, and each ring's effect.
 - **Rename while fusing:** whatever you type in the anvil becomes the fused ring's name.
+- **JEI and EMI support:** every possible fusion shows up as an anvil recipe. Press **U** on a ring to see what it can be fused with, or **R** on a Fused Ring to see all fusions. Both are optional.
 
 ### XP cost
 
@@ -42,13 +43,15 @@ For example, Flight + Night Vision costs **30 levels** and Flight + Undying cost
 
 Required on both the client and the server.
 
+Optional: [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) or [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) to browse the fusions as anvil recipes.
+
 ## Building
 
 ```sh
 ./gradlew build
 ```
 
-The mod jar is written to `build/libs/`. Java 17 is required; Gradle downloads Forge, Curios (from `maven.theillusivec4.top`) and Rings of Ascension (from the Modrinth Maven) automatically.
+The mod jar is written to `build/libs/`. Java 17 is required; Gradle downloads Forge, Curios (from `maven.theillusivec4.top`), Rings of Ascension (from the Modrinth Maven), and the JEI and EMI APIs automatically.
 
 ### How it works
 
@@ -56,6 +59,7 @@ The mod jar is written to `build/libs/`. Java 17 is required; Gradle downloads F
 |---|---|
 | `item/ItemFusedRing.java` | The fused ring item. It stores both rings in NBT (`FusedRings`) and forwards every Curios hook (tick, equip, unequip, attributes) to both rings. |
 | `FusionEvents.java` | Anvil fusion (cost and rename), plus Undying and the effect immunities for fused rings. |
+| `FusionRecipes.java`, `compat/jei/`, `compat/emi/` | Lists every possible fusion and shows it as an anvil recipe in JEI and EMI. These classes are only loaded when JEI or EMI is installed. |
 | `mixin/AnvilScreenMixin.java` | Lifts the client's "Too Expensive!" label for fused rings. It's optional, so the mod still loads if it fails to apply. |
 | `tools/gen_fused_textures.py` | Generates the 351 half-and-half textures, their models and the `custom_model_data` overrides from the Rings of Ascension textures. |
 
@@ -78,4 +82,4 @@ This addon is not affiliated with the original mod.
 
 ### Português
 
-Addon para o **Rings of Ascension**. Junte dois anéis diferentes numa **bigorna** e receba um **Anel Fundido** que aplica **os dois efeitos por completo**. A sprite é um anel só, metade de cada um. O custo em XP depende da raridade de cada anel (5 a 25 cada; por exemplo, Voo + Visão Noturna = 30). Dá pra renomear na hora de fundir. Requer Minecraft 1.20.1, Forge, Rings of Ascension e Curios.
+Addon para o **Rings of Ascension**. Junte dois anéis diferentes numa **bigorna** e receba um **Anel Fundido** que aplica **os dois efeitos por completo**. A sprite é um anel só, metade de cada um. O custo em XP depende da raridade de cada anel (5 a 25 cada; por exemplo, Voo + Visão Noturna = 30). Dá pra renomear na hora de fundir. Com JEI ou EMI, todas as fusões aparecem como receitas de bigorna. Requer Minecraft 1.20.1, Forge, Rings of Ascension e Curios.

@@ -115,7 +115,7 @@ public class ItemFusedRing extends ItemRingBase {
         return stack;
     }
 
-    /** 1-based index of the pair (i < j); matches tools/gen_fused_textures.py. */
+    /** 1-based index of the pair (i < j); matches gen_assets.py. */
     public static int pairModelIndex(int i, int j) {
         int n = ORDER.size();
         int idx = 0;
@@ -171,6 +171,11 @@ public class ItemFusedRing extends ItemRingBase {
         tooltip.add(Component.translatable("tooltip.ringsfusion.header").withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.translatable("tooltip.ringsfusion.full").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal(""));
+        if (rings.isEmpty()) {
+            // the plain item (e.g. in JEI/EMI's item list): explain how to make one
+            tooltip.add(Component.translatable("tooltip.ringsfusion.empty").withStyle(ChatFormatting.GRAY));
+            return;
+        }
         tooltip.add(Component.translatable("tooltip.ringsofascension.worn").withStyle(ChatFormatting.GRAY));
 
         String[] sides = {"tooltip.ringsfusion.left", "tooltip.ringsfusion.right"};
@@ -179,9 +184,6 @@ public class ItemFusedRing extends ItemRingBase {
             tooltip.add(Component.translatable(sides[i], Component.translatable(ring.getDescriptionId()).withStyle(ChatFormatting.LIGHT_PURPLE))
                     .withStyle(ChatFormatting.DARK_PURPLE));
             tooltip.add(Component.literal("   ").append(describe(ring, level, flag)));
-        }
-        if (rings.isEmpty()) {
-            tooltip.add(Component.translatable("tooltip.ringsfusion.empty").withStyle(ChatFormatting.RED));
         }
     }
 

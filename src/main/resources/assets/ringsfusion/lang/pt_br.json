@@ -5,7 +5,7 @@
   "tooltip.ringsfusion.full": "Os dois efeitos ficam ativos, sem nenhuma redução",
   "tooltip.ringsfusion.left": "◀ Metade esquerda: %s",
   "tooltip.ringsfusion.right": "▶ Metade direita: %s",
-  "tooltip.ringsfusion.empty": "Nenhum anel armazenado",
+  "tooltip.ringsfusion.empty": "Junte dois anéis diferentes numa bigorna para criar um",
   "tooltip.ringsfusion.extra.ring_knockback_resistance": "Concede imunidade à repulsão",
   "tooltip.ringsfusion.extra.ring_health": "Concede corações extras de vida máxima",
   "ringsfusion.short.fire_resistance": "Resistência ao Fogo",

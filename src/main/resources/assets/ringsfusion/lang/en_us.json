@@ -5,7 +5,7 @@
   "tooltip.ringsfusion.full": "Both effects are active at full strength",
   "tooltip.ringsfusion.left": "◀ Left half: %s",
   "tooltip.ringsfusion.right": "▶ Right half: %s",
-  "tooltip.ringsfusion.empty": "No rings stored",
+  "tooltip.ringsfusion.empty": "Combine two different rings in an anvil to make one",
   "tooltip.ringsfusion.extra.ring_knockback_resistance": "Grants knockback immunity",
   "tooltip.ringsfusion.extra.ring_health": "Grants extra max health",
   "ringsfusion.short.fire_resistance": "Fire Resistance",

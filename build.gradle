@@ -46,6 +46,14 @@ repositories {
         name = 'Curios'
         url = 'https://maven.theillusivec4.top/'
     }
+    maven {
+        name = "Jared's maven (JEI)"
+        url = 'https://maven.blamejared.com/'
+    }
+    maven {
+        name = 'TerraformersMC (EMI)'
+        url = 'https://maven.terraformersmc.com/'
+    }
     exclusiveContent {
         forRepository {
             maven {
@@ -68,6 +76,14 @@ dependencies {
     runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}")
 
     implementation fg.deobf("maven.modrinth:rings-of-ascension:${roa_version}")
+
+    // JEI and EMI are optional: compile against their APIs only
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
+    compileOnly fg.deobf("dev.emi:emi-forge:${emi_version}:api")
+    // pick one viewer for the dev client (runClient)
+    runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+    // runtimeOnly fg.deobf("dev.emi:emi-forge:${emi_version}")
 }
 
 tasks.withType(JavaCompile).configureEach {
