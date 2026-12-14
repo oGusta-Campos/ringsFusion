@@ -166,12 +166,22 @@ def main():
     frames = []
     for f in range(N_FRAMES):
         frames.append(render(400, f / N_FRAMES, f // FRAMES_PER_PAIR, f % FRAMES_PER_PAIR).convert('RGB'))
+    frames = frames[6:] + frames[:6]  # start on a normal frame, not the flash
     pal = [fr.quantize(colors=96, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for fr in frames]
     pal[0].save(os.path.join(OUT, 'ringsfusion_logo.gif'), save_all=True, append_images=pal[1:],
                 duration=60, loop=0, disposal=1)
-    frames[3].save(os.path.join(OUT, 'gif_frame_flash.png'))
-    frames[2 * FRAMES_PER_PAIR + 11].save(os.path.join(OUT, 'gif_frame_hold.png'))
-
+    # light GIF: fewer frames, ONE global palette, full frames (friendlier to thumbnailers)
+    lite_per_pair = 10
+    lite = [render(400, f / (lite_per_pair * len(PAIRS)), f // lite_per_pair, (f % lite_per_pair) * 1.5).convert('RGB')
+            for f in range(lite_per_pair * len(PAIRS))]
+    lite = lite[5:] + lite[:5]  # start on a normal frame, not the flash
+    sheet = Image.new('RGB', (400, 400 * len(lite)))
+    for i, fr in enumerate(lite):
+        sheet.paste(fr, (0, 400 * i))
+    palimg = sheet.resize((200, 200 * len(lite))).quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+    lq = [fr.quantize(palette=palimg, dither=Image.Dither.NONE) for fr in lite]
+    lq[0].save(os.path.join(OUT, 'ringsfusion_logo_lite.gif'), save_all=True, append_images=lq[1:],
+               duration=100, loop=0, disposal=0, optimize=False)
 
 if __name__ == '__main__':
     main()
