@@ -8,11 +8,11 @@ from PIL import Image, ImageDraw, ImageFilter
 
 FUSED, OUT = sys.argv[1], sys.argv[2]
 
-PAIRS = ['strength__speed', 'flight__undying', 'luck__health', 'sponge__lava_sponge']
+PAIRS = ['strength__speed', 'flight__undying', 'luck__health']
 TICKS_PER_FRAME = 3            # 1 GIF frame = 3 game ticks = exactly 1 ring animation frame
-FRAME_MS = 90                  # every frame 90 ms (even cadence) -> rings ~1.7x game speed
-FRAMES_PER_PAIR = 18           # ~1.6 s per pair
-FADE = 4                       # crossfade frames between pairs
+FRAME_MS = 100                 # every frame 100 ms (even cadence) -> rings 1.5x game speed
+FRAMES_PER_PAIR = 13           # 1.3 s per pair; 3 pairs = 39 frames (CurseForge seems to cap animated avatars near ~50)
+FADE = 3                       # crossfade frames between pairs
 N = 400
 
 
