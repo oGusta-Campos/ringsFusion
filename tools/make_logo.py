@@ -9,10 +9,10 @@ from PIL import Image, ImageDraw, ImageFilter
 FUSED, OUT = sys.argv[1], sys.argv[2]
 
 PAIRS = ['strength__speed', 'flight__undying', 'luck__health', 'sponge__lava_sponge']
-TICKS_PER_FRAME = 2            # 1 GIF frame = 2 game ticks
-FRAME_MS = 60                  # shown for 60 ms -> rings animate ~1.7x game speed
-FRAMES_PER_PAIR = 26           # ~1.6 s per pair
-FADE = 5                       # crossfade frames between pairs
+TICKS_PER_FRAME = 3            # 1 GIF frame = 3 game ticks = exactly 1 ring animation frame
+FRAME_MS = 90                  # every frame 90 ms (even cadence) -> rings ~1.7x game speed
+FRAMES_PER_PAIR = 18           # ~1.6 s per pair
+FADE = 4                       # crossfade frames between pairs
 N = 400
 
 
@@ -147,8 +147,18 @@ def main():
             frames.append(cur)
 
     q = [fr.quantize(palette=palimg, dither=Image.Dither.NONE) for fr in frames]
+    # Pillow merges identical consecutive frames into one long frame; CurseForge's converter
+    # stutters on uneven delays. Make every frame unique by flipping one corner pixel between
+    # two near-identical background colours (invisible), so all frames stay at FRAME_MS.
+    corner = q[0].getpixel((0, 0))
+    pal_rgb = [tuple(flat[i * 3:i * 3 + 3]) for i in range(256)]
+    c0 = pal_rgb[corner]
+    alt = min((i for i in range(256) if i != corner),
+              key=lambda i: sum((a - b) ** 2 for a, b in zip(pal_rgb[i], c0)))
+    for i, fr in enumerate(q):
+        fr.putpixel((0, 0), corner if i % 2 == 0 else alt)
     q[0].save(os.path.join(OUT, 'ringsfusion_logo.gif'), save_all=True, append_images=q[1:],
-              duration=FRAME_MS, loop=0, disposal=0)
+              duration=FRAME_MS, loop=0, disposal=0, optimize=False)
 
     # static logo for the mod list (first pair, first frame, 512 px)
     put_ring(bases[pairs[0].key], pairs[0].frame(0)).resize((512, 512), Image.NEAREST).save(
