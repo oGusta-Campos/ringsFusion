@@ -1,0 +1,49 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="ringsfusion"
+version="${file.jarVersion}"
+displayName="Rings of Ascension: Fusion"
+authors="Gusta"
+credits="Addon for Rings of Ascension by Focamacho (MIT). Fused ring sprites are made from Rings of Ascension textures."
+logoFile="ringsfusion_logo.png"
+description='''
+Addon for Rings of Ascension.
+
+Fuse two different rings in an anvil to get a single Fused Ring that keeps BOTH effects at full strength.
+The fused ring is drawn as one ring: the left half from the first ring and the right half from the second.
+
+- Max 2 rings per fused ring
+- XP cost depends on each ring's rarity (common 5, rare 10, epic 15, legendary 20, mythic 25)
+- Rename it in the anvil while fusing
+'''
+
+[[dependencies.ringsfusion]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.ringsfusion]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.ringsfusion]]
+    modId="ringsofascension"
+    mandatory=true
+    versionRange="[2.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.ringsfusion]]
+    modId="curios"
+    mandatory=true
+    versionRange="[5,)"
+    ordering="AFTER"
+    side="BOTH"

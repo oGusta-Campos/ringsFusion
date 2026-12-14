@@ -1,0 +1,28 @@
+# gradle
+build
+.gradle
+
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# vscode
+.vscode
+
+# run directory
+run
+runs
+
+# Files from Forge MDK
+forge*changelog.txt
