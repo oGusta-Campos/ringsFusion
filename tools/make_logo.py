@@ -9,8 +9,9 @@ from PIL import Image, ImageDraw, ImageFilter
 FUSED, OUT = sys.argv[1], sys.argv[2]
 
 PAIRS = ['strength__speed', 'flight__undying', 'luck__health', 'sponge__lava_sponge']
-TICKS_PER_FRAME = 2            # 1 GIF frame = 2 game ticks = 100 ms
-FRAMES_PER_PAIR = 26           # 2.6 s per pair
+TICKS_PER_FRAME = 2            # 1 GIF frame = 2 game ticks
+FRAME_MS = 60                  # shown for 60 ms -> rings animate ~1.7x game speed
+FRAMES_PER_PAIR = 26           # ~1.6 s per pair
 FADE = 5                       # crossfade frames between pairs
 N = 400
 
@@ -147,7 +148,7 @@ def main():
 
     q = [fr.quantize(palette=palimg, dither=Image.Dither.NONE) for fr in frames]
     q[0].save(os.path.join(OUT, 'ringsfusion_logo.gif'), save_all=True, append_images=q[1:],
-              duration=TICKS_PER_FRAME * 50, loop=0, disposal=0)
+              duration=FRAME_MS, loop=0, disposal=0)
 
     # static logo for the mod list (first pair, first frame, 512 px)
     put_ring(bases[pairs[0].key], pairs[0].frame(0)).resize((512, 512), Image.NEAREST).save(
