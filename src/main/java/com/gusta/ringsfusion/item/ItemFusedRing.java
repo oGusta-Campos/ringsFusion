@@ -152,10 +152,15 @@ public class ItemFusedRing extends ItemRingBase {
 
     // ------------------------------------------------------------------ look
 
-    /** No enchantment glint on fused rings: show the sprite with its normal colours. */
+    /**
+     * Set by the client once the fused ring model draws each half separately. Only then does the
+     * fused ring glint, and each half glints in its own ring's colour (never one purple glint).
+     */
+    public static volatile boolean halfGlints = false;
+
     @Override
     public boolean isFoil(ItemStack stack) {
-        return false;
+        return halfGlints && getRings(stack).size() == 2;
     }
 
     // ------------------------------------------------------------------ name / tooltip
