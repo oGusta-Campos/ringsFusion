@@ -150,14 +150,6 @@ public class ItemFusedRing extends ItemRingBase {
         return RingsFusion.MODID + ".short." + (path.startsWith("ring_") ? path.substring(5) : path);
     }
 
-    // ------------------------------------------------------------------ look
-
-    /** No enchantment glint on fused rings: show the sprite with its normal colours. */
-    @Override
-    public boolean isFoil(ItemStack stack) {
-        return false;
-    }
-
     // ------------------------------------------------------------------ name / tooltip
 
     @Override
