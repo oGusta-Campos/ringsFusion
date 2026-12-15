@@ -9,7 +9,7 @@ Ring slots are limited, and some rings are too good to take off. With this addon
 - **Anvil fusion:** put a ring in each anvil slot and take the Fused Ring.
 - **Both effects, no reduction:** every ring keeps working normally inside a fused ring, including Ring of Undying (it shares its cooldown with the normal ring) and the poison, slowness and wither immunities.
 - **Up to 2 rings per fused ring.** A fused ring can't be fused again.
-- **A fused sprite for every pair:** the ring is drawn as one ring, with the left half from the first ring and the right half from the second. Each half keeps its own ring's colored enchantment glint, and animated rings stay animated.
+- **A fused sprite for every pair:** the ring is drawn as one ring, with the left half from the first ring and the right half from the second. All 351 pairs are covered, and animated rings stay animated.
 - **Clear tooltip:** shows that it's two rings fused into one and which ring is on each half, with each ring's effect.
 - **Rename while fusing:** type a name in the anvil and the fused ring gets it.
 - **JEI and EMI support:** every possible fusion shows up as an anvil recipe. Press **U** on a ring to see what it can be fused with, or **R** on a Fused Ring to see all fusions.
